@@ -1,7 +1,16 @@
 {
-    "ultimo": 8,
+    "ultimo": 10,
     "hoy": 14,
-    "tickets": [],
+    "tickets": [
+        {
+            "numero": 9,
+            "escritorio": null
+        },
+        {
+            "numero": 10,
+            "escritorio": null
+        }
+    ],
     "ultimos4": [
         {
             "numero": 8,

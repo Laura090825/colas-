@@ -17,6 +17,15 @@ socket.on('estado-actual', ( payload ) => {
 
     const [ ticket1, ticket2, ticket3, ticket4 ] = payload;
 
+    lblTicket1.innerText = '';
+    lblEscritorio1.innerText = '';
+    lblTicket2.innerText = '';
+    lblEscritorio2.innerText = '';
+    lblTicket3.innerText = '';
+    lblEscritorio3.innerText = '';
+    lblTicket4.innerText = '';
+    lblEscritorio4.innerText = '';
+
     if( ticket1 ) {
         lblTicket1.innerText = 'Ticket ' + ticket1.numero;
         lblEscritorio1.innerText = 'Escritorio ' + ticket1.escritorio;

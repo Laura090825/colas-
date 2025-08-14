@@ -2,7 +2,7 @@
 const lblNuevoTicket = document.querySelector('#lblNuevoTicket');
 const btnCrear = document.querySelector('button');
 
-const socket = io('http://localhost:3002');
+const socket = io();
 
 socket.on('connect', () => {
     btnCrear.disabled = false;

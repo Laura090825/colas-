@@ -2,7 +2,7 @@ import { TicketControl } from '../models/ticket-control.js';
 
 const ticketControl = new TicketControl();
 
-const socketController = (socket) => {
+const socketController = (socket, io) => {
     
     console.log('Cliente conectado', socket.id );
 
@@ -19,7 +19,7 @@ const socketController = (socket) => {
         const siguiente = ticketControl.siguiente();
         callback( siguiente );
 
-        socket.broadcast.emit( 'tickets-pendientes', ticketControl.tickets.length );
+        io.emit( 'tickets-pendientes', ticketControl.tickets.length );
         
     });
 
@@ -37,9 +37,9 @@ const socketController = (socket) => {
         callback({ ok: true, ticket });
 
         // TODO: notificar cambio en los ultimos 4
-        socket.broadcast.emit( 'ultimo-ticket', ticketControl.ultimo );
-        socket.broadcast.emit( 'estado-actual', ticketControl.ultimos4 );
-        socket.broadcast.emit( 'tickets-pendientes', ticketControl.tickets.length );
+        io.emit( 'ultimo-ticket', ticketControl.ultimo );
+        io.emit( 'estado-actual', ticketControl.ultimos4 );
+        io.emit( 'tickets-pendientes', ticketControl.tickets.length );
 
     });
 
@@ -48,12 +48,9 @@ const socketController = (socket) => {
         ticketControl.resetConteo();
 
         // Notificar a todos los clientes sobre el reseteo
-        socket.broadcast.emit('ultimo-ticket', ticketControl.ultimo);
-        socket.broadcast.emit('estado-actual', ticketControl.ultimos4);
-        socket.broadcast.emit('tickets-pendientes', ticketControl.tickets.length);
-        socket.emit('ultimo-ticket', ticketControl.ultimo);
-        socket.emit('estado-actual', ticketControl.ultimos4);
-        socket.emit('tickets-pendientes', ticketControl.tickets.length);
+        io.emit('ultimo-ticket', ticketControl.ultimo);
+        io.emit('estado-actual', ticketControl.ultimos4);
+        io.emit('tickets-pendientes', ticketControl.tickets.length);
 
         callback({ ok: true });
     });
