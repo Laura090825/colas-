@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Pantalla del público</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <div class="public-display">
+        <div class="ticket-actual-wrapper">
+            <div>
+                <span id="lblTicket1" class="ticket-actual-numero">Ticket</span>
+                <br>
+                <span id="lblEscritorio1" class="ticket-actual-escritorio">Desktop</span>
+            </div>
+        </div>
+        <div class="ticket-history-wrapper">
+            <div class="ticket-secundario-container">
+                <span id="lblTicket2" class="ticket-secundario"></span>
+                <br>
+                <span id="lblEscritorio2" class="escritorio-secundario"></span>
+            </div>
+            <div class="ticket-secundario-container">
+                <span id="lblTicket3" class="ticket-secundario"></span>
+                <br>
+                <span id="lblEscritorio3" class="escritorio-secundario"></span>
+            </div>
+            <div class="ticket-secundario-container">
+                <span id="lblTicket4" class="ticket-secundario"></span>
+                <br>
+                <span id="lblEscritorio4" class="escritorio-secundario"></span>
+            </div>
+        </div>
+    </div>
+
+    <a class="btn btn-secondary home-link" href="index.html">← Home</a>
+
+    <script src="socket.io/socket.io.js"></script>
+    <script src="js/publico.js"></script>
+
+</body>
+
+</html>

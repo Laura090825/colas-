@@ -1,19 +1,23 @@
 {
   "name": "08-websocket-server",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "start": "node app.js"
-  },
+  "description": "Socket Server Basico - Un servidor de Websockets usando Node, Express y Socket.io",
+  "main": "app.js",
   "type": "module",
-  "keywords": [],
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": ["websocket", "socket.io", "express", "node"],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.5",
-    "dotenv": "^8.2.0",
-    "express": "^4.17.1",
-    "socket.io": "^3.1.1"
+    "dotenv": "^16.0.0",
+    "express": "^4.18.0",
+    "socket.io": "^4.6.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
   }
 }

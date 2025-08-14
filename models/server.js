@@ -1,17 +1,21 @@
-import  express from 'express'
+import express from 'express'
 import cors from 'cors'
 import http from 'http'
-import * as io from "socket.io"
-//const { socketController } = require('../sockets/controller');
-import { socketController } from '../sockets/controller.js';
+import { Server as IOServer } from "socket.io"
+import { socketController } from '../sockets/controller.js'
 
 class Server {
 
     constructor() {
         this.app    = express();
-        this.port   = process.env.PORT;
+        this.port   = process.env.PORT || 8082;
         this.server = http.createServer( this.app );
-        this.io     = new io.Server( this.server );//io toda la info de los sockets conectados.
+        this.io     = new IOServer( this.server, {
+            cors: {
+                origin: "*",
+                methods: ["GET", "POST"]
+            }
+        });
 
         this.paths = {};
 
@@ -26,25 +30,20 @@ class Server {
     }
 
     middlewares() {
-
         // CORS
         this.app.use( cors() );
 
         // Directorio Público
         this.app.use( express.static('public') );
-
     }
 
     routes() {
-        
+        // Aquí puedes agregar tus rutas adicionales si las necesitas
         // this.app.use( this.paths.auth, require('../routes/auth'));
-        
     }
 
     sockets() {
-
         this.io.on('connection', socketController );
-
     }
 
     listen() {
@@ -52,10 +51,6 @@ class Server {
             console.log('Servidor corriendo en puerto', this.port );
         });
     }
-
 }
 
-
-
-
-export {Server};
+export { Server };
